@@ -1,13 +1,3 @@
-"""Smart Traffic Monitoring and Management Web System - Flask backend.
-
-Architecture (report section 4.2): the browser generates a sample vehicle count
-and sends it here; the backend validates it, applies the density and green-time
-rules, stores the result in MySQL and serves saved records for the Reports and
-Analytics pages.
-
-This is an academic simulation. It does not control any real traffic signal.
-"""
-
 import csv
 import io
 import math

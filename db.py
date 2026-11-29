@@ -1,5 +1,3 @@
-"""MySQL access for traffic_records and rule_config."""
-
 import os
 from pathlib import Path
 

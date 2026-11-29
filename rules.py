@@ -1,17 +1,3 @@
-"""Traffic-density and green-time rules (report section 4.5).
-
-Each density band has a vehicle-count range and a green-time range
-(minimum-maximum seconds). Inside a band the green time scales with the exact
-count: the band's lowest count gets the minimum, its highest count gets the
-maximum, and counts in between are spread evenly (rounded to whole seconds).
-When minimum = maximum the band gives one fixed time, which is how the report's
-original 15 / 30 / 45 s rules are expressed (the defaults below).
-
-The user can change all of this on the Simulation page; the active settings
-are stored in MySQL (rule_config). The values are illustrative settings for an
-academic prototype; they are NOT traffic-engineering standards.
-"""
-
 import math
 
 MIN_COUNT = 0
