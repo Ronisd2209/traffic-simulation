@@ -49,7 +49,7 @@
   };
 
   // Intelligent Driver Model parameters (world units, seconds).
-  const IDM = { a: 28, b: 45, T: 1.4, s0: 5 };
+  const IDM = { a: 10, b: 13, T: 1.4, s0: 5 }; // about 1.5 m/s² and 2.0 m/s²
   const PHASES = { crossAmber: 3, allRed1: 1.5, amber: 3, allRed2: 1.5 };
   const AMBIENT_RATE = { W: 0.05, S: 0.09, N: 0.09 }; // vehicles per second per lane
   const DT = 1 / 60; // fixed simulation step
@@ -100,7 +100,7 @@
 
     function makeVehicle(rand, s, vFactor, simulated) {
       const r = rand();
-      const type = r < 0.55 ? "car" : r < 0.88 ? "cng" : "bus";
+      const type = r < 0.62 ? "car" : r < 0.92 ? "cng" : "bus"; // Dhaka mix: JICA RSTP (2016), Screen Line Survey 2014
       const spec = TYPES[type];
       return {
         id: nextId++, type, s, v: vFactor * spec.v0, len: spec.len, w: spec.w,
@@ -125,12 +125,12 @@
     // A fresh, seeded queue of exactly `count` vehicles, alternating lanes.
     function buildQueue(count) {
       for (const lane of eastLanes) lane.vehicles = lane.vehicles.filter((v) => v.s >= lane.stopS);
-      const nextS = eastLanes.map((lane) => Math.min(backOf(lane) - 8, -10));
+      const nextS = eastLanes.map((lane) => Math.min(backOf(lane) - 8, lane.stopS - 2));
       for (let k = 0; k < count; k++) {
         const i = k % 2;
-        const v = makeVehicle(queueRand, nextS[i], 0.8, true);
+        const v = makeVehicle(queueRand, nextS[i], 0, true);
         eastLanes[i].vehicles.push(v);
-        nextS[i] = v.s - v.len - 10;
+        nextS[i] = v.s - v.len - 6;
       }
     }
 
