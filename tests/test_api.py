@@ -1,11 +1,8 @@
-"""Report sections 5.3 (validation, TC10-TC13) and 5.4 (database and history)."""
-
 import pytest
 
 from tests.test_rules import FUNCTIONAL_CASES
 
 
-# --- 5.2 through the full stack -------------------------------------------
 
 @pytest.mark.parametrize("test_id,count,density,green", FUNCTIONAL_CASES, ids=[c[0] for c in FUNCTIONAL_CASES])
 def test_simulation_endpoint(client, test_id, count, density, green):
@@ -17,7 +14,6 @@ def test_simulation_endpoint(client, test_id, count, density, green):
     assert rec["green_time_seconds"] == green
 
 
-# --- 5.3 Validation test cases --------------------------------------------
 
 VALIDATION_CASES = [
     ("TC10-blank", "", "enter a vehicle count"),
