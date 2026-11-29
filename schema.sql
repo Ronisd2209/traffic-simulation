@@ -1,5 +1,3 @@
--- Smart Traffic Monitoring prototype - database schema (report section 4.7)
-
 -- Each row is one traffic simulation result.
 CREATE TABLE IF NOT EXISTS traffic_records (
     traffic_id         INT AUTO_INCREMENT PRIMARY KEY,
