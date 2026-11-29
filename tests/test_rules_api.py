@@ -1,5 +1,3 @@
-"""Editable density/green-time rules (stored in MySQL rule_config)."""
-
 import pytest
 
 from rules import DEFAULT_CONFIG, build_rules, classify
