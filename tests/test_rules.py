@@ -1,5 +1,3 @@
-"""Report section 5.2 - functional test cases TC01-TC09 (rule logic)."""
-
 import pytest
 
 from rules import classify
